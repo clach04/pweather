@@ -10,6 +10,9 @@ const port = 3000;
 
 const apiKey = process.env.WEATHER_API_KEY;
 
+const debug = false; //if true, will add specific strings so that I can tell if the development server is working. also logs every request
+var weatherProvider = (debug) ? "PirateWeather DEV" : "PirateWeather"
+
 app.get('/heartbeat', (req, res) => {
     res.send({valid: true});
 });
@@ -35,6 +38,10 @@ app.get('/api/v1/geocode/:latitude/:longitude', (req, res) => {
         default:
             apiUnits = 'ca';
             break;
+    }
+
+    if (debug) {
+        console.log(`Received Request to /api/v1/geocode/${latitude}/${longitude}`)
     }
 
 
@@ -104,22 +111,22 @@ function generateConditions(latitude, longitude, units, language, weather) {
 
     var weathercaseContent ={
             "altimeter": weather.currently.pressure, //altimeter
-            "ceiling": 5000, //not available, send placeholder
+            //"ceiling": 5000, //not available, send placeholder
             "dewpt": Math.round(weather.currently.dewPoint),
             "feels_like": Math.round(weather.currently.apparentTemperature),
             "gust": Math.round(weather.currently.windGust),
             "hi": Math.round(calculateHeatIndex(weather.currently.temperature, weather.currently.humidity * 100)), //heat index
-            "mslp": 1011, //mean sea level pressure, not needed
-            "pchange": -1.69, //pressure change, not needed
+            //"mslp": 1011, //mean sea level pressure, not needed
+            //"pchange": -1.69, //pressure change, not needed
             "precip_1hour": Math.round(weather.currently.precipIntensity * 100) / 100, //precipitation
             "precip_24hour": Math.round(weatherToday.precipIntensityMax * 100) / 100, //precipitation
             "precip_6hour": Math.round(weather.hourly.data[5].precipIntensity* 100) / 100, //precipitation
             "rh": weather.currently.humidity * 100, //relative humidity
-            "snow_1hour": 0, //snow not provided, its just never snowing
-            "snow_24hour": 0, //snow not provided, its just never snowing
-            "snow_6hour": 0, //snow not provided, its just never snowing
+            //"snow_1hour": 0, //snow not provided, its just never snowing
+            //"snow_24hour": 0, //snow not provided, its just never snowing
+            //"snow_6hour": 0, //snow not provided, its just never snowing
             "temp": Math.round(weather.currently.temperature),
-            "temp_change_24hour": 2, //temperature change in 24 hours
+            //"temp_change_24hour": 2, //temperature change in 24 hours
             "temp_max_24hour": Math.round(weatherToday.temperatureHigh),
             "temp_min_24hour": Math.round(weatherToday.temperatureLow),
             "vis": weather.currently.visibility,
@@ -146,15 +153,15 @@ function generateConditions(latitude, longitude, units, language, weather) {
         "icon_code": getWeatherIcon(weather.currently.icon),
         "icon_extd": getWeatherIcon(weather.currently.icon) * 100,
         [weathercase]: weathercaseContent,
-        "obs_qualifier_code": null,
-        "obs_qualifier_severity": null,
+        //"obs_qualifier_code": null,
+        //"obs_qualifier_severity": null,
         "obs_time": weather.currently.time,
         "phrase_12char": weather.currently.summary,
         "phrase_22char": weather.currently.summary,
         "phrase_32char": weather.currently.summary,
-        "ptend_code": 2, //pressure tendency code
-        "ptend_desc": "Falling", //pressure tendency description
-        "uv_desc": "Moderate", //need to calculate somehow
+        //"ptend_code": 2, //pressure tendency code
+        //"ptend_desc": "Falling", //pressure tendency description
+        "uv_desc": getUVDescription(Math.round(weather.currently.uvIndex)),
         "uv_index": Math.round(weather.currently.uvIndex),
         "wdir": weather.currently.windBearing, //wind direction, just use 220 for now
         "wdir_cardinal": getCardinalDirection(weather.currently.windBearing) //wind direction cardinal, just use SW for now
@@ -213,7 +220,7 @@ function generateForecast(latitude, longitude, units, language, weather) {
             "icon_code": getWeatherIcon(day.icon),
             "icon_extd": getWeatherIcon(day.icon) * 100,
             "long_daypart_name": daysOfWeek[valid.getDay()],
-            "narrative": day.summary + ". High of " + day.temperatureHigh + weatherunit + ". Powered by PirateWeather.",
+            "narrative": `${day.summary}. High of ${day.temperatureHigh}${weatherunit}. Winds ${getCardinalDirection(day["windBearing"])} at ${day["windSpeed"]}. Powered by ${weatherProvider}`,
             "phrase_12char": day.summary,
             "phrase_22char": day.summary,
             "phrase_32char": day.summary,
@@ -230,7 +237,7 @@ function generateForecast(latitude, longitude, units, language, weather) {
             "temp_phrase": "High " + day["temperatureHigh"] + "C",
             "thunder_enum": 0,
             "thunder_enum_phrase": "No thunder",
-            "uv_desc": "Moderate", //calculate somehow,
+            "uv_desc": getUVDescription(Math.round(day["uvIndex"])),
             "uv_index": Math.round(day["uvIndex"]),
             "uv_index_raw": Math.round(day["uvIndex"]),
             "wc": Math.round(calculateWindChill(day.temperatureHigh, day.windSpeed)),
@@ -252,7 +259,7 @@ function generateForecast(latitude, longitude, units, language, weather) {
             "icon_code": getWeatherIcon(day.icon),
             "icon_extd": getWeatherIcon(day.icon) * 100,
             "long_daypart_name": daysOfWeek[valid.getDay()],
-            "narrative": day.summary + ". Low of " + day.temperatureLow + weatherunit + ".. Powered by PirateWeather.",
+            "narrative": `${day.summary}. Low of ${day.temperatureLow}${weatherunit}. Winds ${getCardinalDirection(day["windBearing"])} at ${day["windSpeed"]}. Powered by ${weatherProvider}`,
             "phrase_12char": day.summary,
             "phrase_22char": day.summary,
             "phrase_32char": day.summary,
@@ -269,7 +276,7 @@ function generateForecast(latitude, longitude, units, language, weather) {
             "temp_phrase": "Low " + day["temperatureLow"] + "C",
             "thunder_enum": 0,
             "thunder_enum_phrase": "No thunder",
-            "uv_desc": "Moderate", //calculate somehow,
+            "uv_desc": getUVDescription(Math.round(day["uvIndex"])),
             "uv_index": Math.round(day["uvIndex"]),
             "uv_index_raw": Math.round(day["uvIndex"]),
             "wc": Math.round(calculateWindChill(day.temperatureHigh, day.windSpeed)),
@@ -285,18 +292,16 @@ function generateForecast(latitude, longitude, units, language, weather) {
                 'expire_time_gmt': expirationTime,
                 'fcst_valid': day['time'] + 25200,
                 'fcst_valid_local': valid_local,
-                'lunar_phase': "Waxing Crescent", //force
-                'lunar_phase_code': "WXC", //force
-                'lunar_phase_day': 6, //force
+                //'lunar_phase': "Waxing Crescent", //force
+                //'lunar_phase_code': "WXC", //force
+                //'lunar_phase_day': 6, //force
                 'max_temp': Math.round(day['temperatureHigh']),
                 'min_temp': Math.round(day['temperatureLow']),
-                'moonrise': "2024-06-10T00:00:00+0200", //force
-                'moonset': "2024-06-10T00:00:00+0200", //force
                 'night': nightpart,
                 'qpf': day['precipAccumulation'] * 100,
                 'snow_qpf': 0,
-                'sunrise': local_sunrise,
-                'sunset': local_sunset,
+                //'sunrise': local_sunrise,
+                //'sunset': local_sunset,
             })
     }
     return {forecasts: forecasts};
@@ -412,5 +417,21 @@ function getCardinalDirection(angle) {
         return "N";
     } else {
         return "Unknown";
+    }
+}
+
+function getUVDescription(uvIndex) {
+    if (uvIndex < 0) {
+        return "Invalid UV Index";
+    } else if (uvIndex <= 2) {
+        return "Low";
+    } else if (uvIndex <= 5) {
+        return "Moderate";
+    } else if (uvIndex <= 7) {
+        return "High";
+    } else if (uvIndex <= 10) {
+        return "Very High";
+    } else {
+        return "Extreme";
     }
 }
