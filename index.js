@@ -10,7 +10,7 @@ const port = 3000;
 
 const apiKey = process.env.WEATHER_API_KEY;
 
-const debug = false; //if true, will add specific strings so that I can tell if the development server is working. also logs every request
+const debug = true; //if true, will add specific strings so that I can tell if the development server is working. also logs every request
 var weatherProvider = (debug) ? "PirateWeather DEV" : "PirateWeather"
 
 app.get('/heartbeat', (req, res) => {
@@ -212,13 +212,13 @@ function generateForecast(latitude, longitude, units, language, weather) {
             "alt_daypart_name": daysOfWeek[valid.getDay()],
             "clds": day["cloudCover"] * 100,
             "day_ind": "D",
-            "daypart_name": daysOfWeek[valid.getDay()], 
+            "daypart_name": daysOfWeek[valid.getDay()],
             "fcst_valid": day.sunriseTime * 1000,
             "fcst_valid_local": local_sunrise,
             "golf_category": "boring sports",
             "hi": Math.round(calculateHeatIndex(day.temperatureHigh, day.humidity * 100)),
-            "icon_code": getWeatherIcon(day.icon),
-            "icon_extd": getWeatherIcon(day.icon) * 100,
+            "icon_code": getWeatherIcon(day.icon, true),
+            "icon_extd": getWeatherIcon(day.icon, true) * 100,
             "long_daypart_name": daysOfWeek[valid.getDay()],
             "narrative": `${day.summary}. High of ${day.temperatureHigh}${weatherunit}. Winds ${getCardinalDirection(day["windBearing"])} at ${day["windSpeed"]}. Powered by ${weatherProvider}`,
             "phrase_12char": day.summary,
@@ -229,36 +229,36 @@ function generateForecast(latitude, longitude, units, language, weather) {
             "qpf": Math.round(day.precipAccumulation * 100) / 100,
             "qualifier": "Cool.",
             "qualifier_code": "Q5053",
-            "rh": day.humidity * 100, 
+            "rh": day.humidity * 100,
             "shortcast": day.summary,
             "snow_qpf": 0,
             "snow_range": "",
             "temp": Math.round(day["temperatureHigh"]),
-            "temp_phrase": "High " + day["temperatureHigh"] + "C",
+            "temp_phrase": "High " + day["temperatureHigh"] + weatherunit,
             "thunder_enum": 0,
             "thunder_enum_phrase": "No thunder",
             "uv_desc": getUVDescription(Math.round(day["uvIndex"])),
             "uv_index": Math.round(day["uvIndex"]),
             "uv_index_raw": Math.round(day["uvIndex"]),
             "wc": Math.round(calculateWindChill(day.temperatureHigh, day.windSpeed)),
-            "wdir": Math.round(day["windBearing"]), //wind direction
-            "wdir_cardinal": getCardinalDirection(day["windBearing"]), //wind direction cardinal
-            "wind_phrase": "Winds " + getCardinalDirection(day["windBearing"]) + " at " + day["windSpeed"], //wind phrase
+            "wdir": Math.round(day["windBearing"]),
+            "wdir_cardinal": getCardinalDirection(day["windBearing"]),
+            "wind_phrase": "Winds " + getCardinalDirection(day["windBearing"]) + " at " + day["windSpeed"],
             "wspd": Math.round(day["windSpeed"])
         }
 
         var nightpart = {
             "alt_daypart_name": daysOfWeek[valid.getDay()] + " Night",
             "clds": day["cloudCover"] * 100,
-            "day_ind": "D",
-            "daypart_name": daysOfWeek[valid.getDay()] + " Night", 
+            "day_ind": "N",
+            "daypart_name": daysOfWeek[valid.getDay()] + " Night",
             "fcst_valid": day.sunsetTime * 1000,
             "fcst_valid_local": local_sunset,
             "golf_category": "boring sports",
-            "hi": Math.round(calculateHeatIndex(day.temperatureHigh, day.humidity * 100)),
-            "icon_code": getWeatherIcon(day.icon),
-            "icon_extd": getWeatherIcon(day.icon) * 100,
-            "long_daypart_name": daysOfWeek[valid.getDay()],
+            "hi": Math.round(calculateHeatIndex(day.temperatureLow, day.humidity * 100)),
+            "icon_code": getWeatherIcon(day.icon, false),
+            "icon_extd": getWeatherIcon(day.icon, false) * 100,
+            "long_daypart_name": daysOfWeek[valid.getDay()] + " Night",
             "narrative": `${day.summary}. Low of ${day.temperatureLow}${weatherunit}. Winds ${getCardinalDirection(day["windBearing"])} at ${day["windSpeed"]}. Powered by ${weatherProvider}`,
             "phrase_12char": day.summary,
             "phrase_22char": day.summary,
@@ -268,23 +268,24 @@ function generateForecast(latitude, longitude, units, language, weather) {
             "qpf": Math.round(day.precipAccumulation * 100) / 100,
             "qualifier": "Cool.",
             "qualifier_code": "Q5053",
-            "rh": day.humidity * 100, 
+            "rh": day.humidity * 100,
             "shortcast": day.summary,
             "snow_qpf": 0,
             "snow_range": "",
             "temp": Math.round(day["temperatureLow"]),
-            "temp_phrase": "Low " + day["temperatureLow"] + "C",
+            "temp_phrase": "Low " + day["temperatureLow"] + weatherunit,
             "thunder_enum": 0,
             "thunder_enum_phrase": "No thunder",
-            "uv_desc": getUVDescription(Math.round(day["uvIndex"])),
-            "uv_index": Math.round(day["uvIndex"]),
-            "uv_index_raw": Math.round(day["uvIndex"]),
-            "wc": Math.round(calculateWindChill(day.temperatureHigh, day.windSpeed)),
-            "wdir": Math.round(day["windBearing"]), //wind direction
-            "wdir_cardinal": getCardinalDirection(day["windBearing"]), //wind direction cardinal
-            "wind_phrase": "Winds " + getCardinalDirection(day["windBearing"]) + " at " + day["windSpeed"], //wind phrase
+            "uv_desc": "Low",
+            "uv_index": 0,
+            "uv_index_raw": 0,
+            "wc": Math.round(calculateWindChill(day.temperatureLow, day.windSpeed)),
+            "wdir": Math.round(day["windBearing"]),
+            "wdir_cardinal": getCardinalDirection(day["windBearing"]),
+            "wind_phrase": "Winds " + getCardinalDirection(day["windBearing"]) + " at " + day["windSpeed"],
             "wspd": Math.round(day["windSpeed"])
         }
+
         forecasts.push({
                 'class': 'fod_long_range_daily',
                 'day': daypart,
@@ -292,16 +293,13 @@ function generateForecast(latitude, longitude, units, language, weather) {
                 'expire_time_gmt': expirationTime,
                 'fcst_valid': day['time'] + 25200,
                 'fcst_valid_local': valid_local,
-                //'lunar_phase': "Waxing Crescent", //force
-                //'lunar_phase_code': "WXC", //force
-                //'lunar_phase_day': 6, //force
                 'max_temp': Math.round(day['temperatureHigh']),
                 'min_temp': Math.round(day['temperatureLow']),
                 'night': nightpart,
                 'qpf': day['precipAccumulation'] * 100,
                 'snow_qpf': 0,
-                //'sunrise': local_sunrise,
-                //'sunset': local_sunset,
+                'sunrise': local_sunrise,
+                'sunset': local_sunset,
             })
     }
     return {forecasts: forecasts};
