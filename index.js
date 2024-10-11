@@ -10,7 +10,7 @@ const port = 3000;
 
 const apiKey = process.env.WEATHER_API_KEY;
 
-const debug = true; //if true, will add specific strings so that I can tell if the development server is working. also logs every request
+const debug = false; //if true, will add specific strings so that I can tell if the development server is working. also logs every request
 var weatherProvider = (debug) ? "PirateWeather DEV" : "PirateWeather"
 
 app.get('/heartbeat', (req, res) => {
