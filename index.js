@@ -7,7 +7,7 @@ const openmeteo = require('./providers/openmeteo');
 const app = express();
 const port = 9036;
 
-const source = "openmeteo" // pirateWeather or metno
+const source = "openmeteo" // pirateWeather, metno or openmeteo
 
 const debug = false;
 
