@@ -39,6 +39,7 @@ async function getJson(latitude, longitude, units, language) {
             windSpeed: weather.current_weather.windspeed,
             windBearing: weather.current_weather.winddirection,
             time: moment(weather.current_weather.time).unix(),
+            weathercode: weather.current_weather.weathercode,
             summary: "Current conditions",
             humidity: 50, // default, not provided by API
             dewPoint: 10, // default placeholder
@@ -141,13 +142,13 @@ function generateConditions(latitude, longitude, units, language, weather) {
             "day_ind": dayInd,
             "dow": daysOfWeek[localdate.getDay()],
             "expire_time_gmt": weather.currently.time + 600,
-            "icon_code": getWeatherIcon(weather.currently.weathercode || weather.daily.data[0].weathercode),
-            "icon_extd": getWeatherIcon(weather.currently.weathercode || weather.daily.data[0].weathercode) * 100,
+            "icon_code": getWeatherIcon(weather.currently.weathercode),
+            "icon_extd": getWeatherIcon(weather.currently.weathercode) * 100,
             [weathercase]: weathercaseContent,
             "obs_time": weather.currently.time,
-            "phrase_12char": weathercodeToCondition(weather.currently.weathercode || weather.daily.data[0].weathercode),
-            "phrase_22char": weathercodeToCondition(weather.currently.weathercode || weather.daily.data[0].weathercode),
-            "phrase_32char": weathercodeToCondition(weather.currently.weathercode || weather.daily.data[0].weathercode)
+            "phrase_12char": weathercodeToCondition(weather.currently.weathercode),
+            "phrase_22char": weathercodeToCondition(weather.currently.weathercode),
+            "phrase_32char": weathercodeToCondition(weather.currently.weathercode)
         }
     }
 
