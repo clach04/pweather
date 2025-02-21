@@ -57,9 +57,6 @@ async function getJson(latitude, longitude, units, language) {
                 sunriseTime: moment(weather.daily.sunrise[i]).unix(),
                 sunsetTime: moment(weather.daily.sunset[i]).unix(),
                 weathercode: weather.daily.weathercode[i],
-                precipProbability: weather.daily.precipitation_probability_max[i] / 100, // convert percentage to fraction
-                // defaults for values not provided
-                humidity: 50,
                 windSpeed: weather.current_weather.windspeed,
                 windBearing: weather.current_weather.winddirection,
                 precipAccumulation: 0
@@ -122,21 +119,10 @@ function generateConditions(latitude, longitude, units, language, weather) {
     }
 
     var weathercaseContent = {
-        "altimeter": weather.currently.pressure,
-        "dewpt": Math.round(weather.currently.dewPoint),
         "feels_like": Math.round(weather.currently.temperature), // fallback to actual temp
-        "gust": Math.round(weather.currently.windSpeed), // no gust data available
-        "hi": Math.round(calculateHeatIndex(weather.currently.temperature, weather.currently.humidity)),
-        "precip_1hour": weather.currently.precipIntensity,
-        "precip_24hour": 0, // not provided
-        "precip_6hour": 0, // not provided
-        "rh": weather.currently.humidity,
         "temp": Math.round(weather.currently.temperature),
         "temp_max_24hour": Math.round(weatherToday.temperatureHigh),
         "temp_min_24hour": Math.round(weatherToday.temperatureLow),
-        "vis": 10, // default visibility
-        "wc": Math.round(calculateWindChill(weather.currently.temperature, weather.currently.windSpeed)),
-        "wspd": Math.round(weather.currently.windSpeed)
     };
 
     var conditions = {
@@ -152,7 +138,6 @@ function generateConditions(latitude, longitude, units, language, weather) {
         },
         "observation": {
             "class": "observation",
-            "clds": "Partly Cloudy", // placeholder summary text
             "day_ind": dayInd,
             "dow": daysOfWeek[localdate.getDay()],
             "expire_time_gmt": weather.currently.time + 600,
@@ -162,11 +147,7 @@ function generateConditions(latitude, longitude, units, language, weather) {
             "obs_time": weather.currently.time,
             "phrase_12char": weathercodeToCondition(weather.currently.weathercode || weather.daily.data[0].weathercode),
             "phrase_22char": weathercodeToCondition(weather.currently.weathercode || weather.daily.data[0].weathercode),
-            "phrase_32char": weathercodeToCondition(weather.currently.weathercode || weather.daily.data[0].weathercode),
-            "uv_desc": getUVDescription(Math.round(weather.currently.uvIndex)),
-            "uv_index": Math.round(weather.currently.uvIndex),
-            "wdir": weather.currently.windBearing,
-            "wdir_cardinal": getCardinalDirection(weather.currently.windBearing)
+            "phrase_32char": weathercodeToCondition(weather.currently.weathercode || weather.daily.data[0].weathercode)
         }
     }
 
@@ -199,13 +180,11 @@ function generateForecast(latitude, longitude, units, language, weather) {
 
         var daypart = {
             "alt_daypart_name": daysOfWeek[valid.getDay()],
-            "clds": 50, // default cloud cover as percentage
             "day_ind": "D",
             "daypart_name": daysOfWeek[valid.getDay()],
             "fcst_valid": day.sunriseTime * 1000,
             "fcst_valid_local": local_sunrise,
             "golf_category": "boring sports",
-            "hi": Math.round(calculateHeatIndex(day.temperatureHigh, day.humidity)),
             "icon_code": getWeatherIcon(day.weathercode, true),
             "icon_extd": getWeatherIcon(day.weathercode, true) * 100,
             "long_daypart_name": daysOfWeek[valid.getDay()],
@@ -213,38 +192,17 @@ function generateForecast(latitude, longitude, units, language, weather) {
             "phrase_12char": weathercodeToCondition(day.weathercode),
             "phrase_22char": weathercodeToCondition(day.weathercode),
             "phrase_32char": weathercodeToCondition(day.weathercode),
-            "pop": Math.round(day.precipProbability * 100),
-            "precip_type": "rain",
-            "qpf": 0,
-            "qualifier": "Cool.",
-            "qualifier_code": "Q5053",
-            "rh": day.humidity,
-            "shortcast": "Day forecast",
-            "snow_qpf": 0,
-            "snow_range": "",
             "temp": Math.round(day.temperatureHigh),
-            "temp_phrase": "High " + day.temperatureHigh + weatherunit,
-            "thunder_enum": 0,
-            "thunder_enum_phrase": "No thunder",
-            "uv_desc": getUVDescription(Math.round(day.uvIndex || 0)),
-            "uv_index": Math.round(day.uvIndex || 0),
-            "uv_index_raw": Math.round(day.uvIndex || 0),
-            "wc": Math.round(calculateWindChill(day.temperatureHigh, day.windSpeed)),
-            "wdir": Math.round(day.windBearing || 0),
-            "wdir_cardinal": getCardinalDirection(day.windBearing || 0),
-            "wind_phrase": "Winds " + getCardinalDirection(day.windBearing || 0) + " at " + day.windSpeed,
-            "wspd": Math.round(day.windSpeed)
+            "temp_phrase": "High " + day.temperatureHigh + weatherunit
         }
 
         var nightpart = {
             "alt_daypart_name": daysOfWeek[valid.getDay()] + " Night",
-            "clds": 50,
             "day_ind": "N",
             "daypart_name": daysOfWeek[valid.getDay()] + " Night",
             "fcst_valid": day.sunsetTime * 1000,
             "fcst_valid_local": local_sunset,
             "golf_category": "boring sports",
-            "hi": Math.round(calculateHeatIndex(day.temperatureLow, day.humidity)),
             "icon_code": getWeatherIcon(day.weathercode, false),
             "icon_extd": getWeatherIcon(day.weathercode, false) * 100,
             "long_daypart_name": daysOfWeek[valid.getDay()] + " Night",
@@ -252,27 +210,8 @@ function generateForecast(latitude, longitude, units, language, weather) {
             "phrase_12char": weathercodeToCondition(day.weathercode),
             "phrase_22char": weathercodeToCondition(day.weathercode),
             "phrase_32char": weathercodeToCondition(day.weathercode),
-            "pop": Math.round(day.precipProbability * 100),
-            "precip_type": "rain",
-            "qpf": 0,
-            "qualifier": "Cool.",
-            "qualifier_code": "Q5053",
-            "rh": day.humidity,
-            "shortcast": "Night forecast",
-            "snow_qpf": 0,
-            "snow_range": "",
             "temp": Math.round(day.temperatureLow),
-            "temp_phrase": "Low " + day.temperatureLow + weatherunit,
-            "thunder_enum": 0,
-            "thunder_enum_phrase": "No thunder",
-            "uv_desc": "Low",
-            "uv_index": 0,
-            "uv_index_raw": 0,
-            "wc": Math.round(calculateWindChill(day.temperatureLow, day.windSpeed)),
-            "wdir": Math.round(day.windBearing || 0),
-            "wdir_cardinal": getCardinalDirection(day.windBearing || 0),
-            "wind_phrase": "Winds " + getCardinalDirection(day.windBearing || 0) + " at " + day.windSpeed,
-            "wspd": Math.round(day.windSpeed)
+            "temp_phrase": "Low " + day.temperatureLow + weatherunit
         }
 
         forecasts.push({
@@ -285,8 +224,6 @@ function generateForecast(latitude, longitude, units, language, weather) {
             'max_temp': Math.round(day.temperatureHigh),
             'min_temp': Math.round(day.temperatureLow),
             'night': nightpart,
-            'qpf': day.precipProbability * 100,
-            'snow_qpf': 0,
             'sunrise': local_sunrise,
             'sunset': local_sunset,
         });

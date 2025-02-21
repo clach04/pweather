@@ -78,21 +78,10 @@ function generateConditions(latitude, longitude, units, language, timeseries) {
     let localdate = new Date();
 
     let weathercaseContent = {
-        "altimeter": details.air_pressure_at_sea_level,
-        "dewpt": Math.round(details.air_temperature), // simplified – dew point not provided directly
         "feels_like": temp, // met.no does not provide an apparent temperature directly
-        "gust": details.wind_gust ? Math.round(details.wind_gust) : Math.round(details.wind_speed),
-        "hi": Math.round(calculateHeatIndex(temp, details.relative_humidity)),
-        "precip_1hour": (currentTimeEntry.data.next_1_hours && currentTimeEntry.data.next_1_hours.details && currentTimeEntry.data.next_1_hours.details.precipitation_amount) || 0,
-        "precip_24hour": 0, // not directly provided
-        "precip_6hour": 0,  // not directly provided
-        "rh": details.relative_humidity,
         "temp": temp,
         "temp_max_24hour": temp,
         "temp_min_24hour": temp,
-        "vis": details.visibility || 0,
-        "wc": Math.round(calculateWindChill(temp, details.wind_speed)),
-        "wspd": Math.round(details.wind_speed)
     }
 
     // Day indicator: Check if current time is between sunrise and sunset.
@@ -113,7 +102,6 @@ function generateConditions(latitude, longitude, units, language, timeseries) {
         },
         "observation": {
             "class": "observation",
-            "clds": summary,
             "day_ind": dayInd,
             "dow": daysOfWeek(localdate.getDay()),
             "expire_time_gmt": obsTime + 600,
@@ -124,10 +112,6 @@ function generateConditions(latitude, longitude, units, language, timeseries) {
             "phrase_12char": summary,
             "phrase_22char": summary,
             "phrase_32char": summary,
-            "uv_desc": getUVDescription(0),
-            "uv_index": 0,
-            "wdir": details.wind_from_direction,
-            "wdir_cardinal": getCardinalDirection(details.wind_from_direction)
         }
     };
 }
@@ -175,13 +159,11 @@ function generateForecast(latitude, longitude, units, language, timeseries) {
 
             var daypart = {
                 "alt_daypart_name": moment(date).format('dddd'),
-                "clds": dayEntry.data.next_1_hours ? dayEntry.data.next_1_hours.summary.symbol_code : "",
                 "day_ind": "D",
                 "daypart_name": moment(date).format('dddd'),
                 "fcst_valid": moment(dayEntry.time).unix() * 1000,
                 "fcst_valid_local": local_sunrise,
                 "golf_category": "boring sports",
-                "hi": Math.round(calculateHeatIndex(dayTemp, dayDetails.relative_humidity)),
                 "icon_code": daySymbol,
                 "icon_extd": daySymbol * 100,
                 "long_daypart_name": moment(date).format('dddd'),
@@ -189,38 +171,17 @@ function generateForecast(latitude, longitude, units, language, timeseries) {
                 "phrase_12char": dayEntry.data.next_1_hours ? dayEntry.data.next_1_hours.summary.symbol_code : "",
                 "phrase_22char": dayEntry.data.next_1_hours ? dayEntry.data.next_1_hours.summary.symbol_code : "",
                 "phrase_32char": dayEntry.data.next_1_hours ? dayEntry.data.next_1_hours.summary.symbol_code : "",
-                "pop": dayEntry.data.next_1_hours && dayEntry.data.next_1_hours.details ? dayEntry.data.next_1_hours.details.precipitation_amount * 100 : 0,
-                "precip_type": "rain",
-                "qpf": dayEntry.data.next_1_hours && dayEntry.data.next_1_hours.details ? Math.round(dayEntry.data.next_1_hours.details.precipitation_amount * 100) / 100 : 0,
-                "qualifier": "Cool.",
-                "qualifier_code": "Q5053",
-                "rh": dayDetails.relative_humidity,
-                "shortcast": dayEntry.data.next_1_hours ? dayEntry.data.next_1_hours.summary.symbol_code : "",
-                "snow_qpf": 0,
-                "snow_range": "",
                 "temp": dayTemp,
                 "temp_phrase": "High " + dayTemp + (units === 'm' ? "C" : "F"),
-                "thunder_enum": 0,
-                "thunder_enum_phrase": "No thunder",
-                "uv_desc": getUVDescription(0),
-                "uv_index": 0,
-                "uv_index_raw": 0,
-                "wc": Math.round(calculateWindChill(dayTemp, dayDetails.wind_speed)),
-                "wdir": dayDetails.wind_from_direction,
-                "wdir_cardinal": getCardinalDirection(dayDetails.wind_from_direction),
-                "wind_phrase": "Winds " + getCardinalDirection(dayDetails.wind_from_direction) + " at " + dayDetails.wind_speed,
-                "wspd": Math.round(dayDetails.wind_speed)
             };
 
             var nightpart = {
                 "alt_daypart_name": moment(date).format('dddd') + " Night",
-                "clds": nightEntry.data.next_1_hours ? nightEntry.data.next_1_hours.summary.symbol_code : "",
                 "day_ind": "N",
                 "daypart_name": moment(date).format('dddd') + " Night",
                 "fcst_valid": moment(nightEntry.time).unix() * 1000,
                 "fcst_valid_local": local_sunset,
                 "golf_category": "boring sports",
-                "hi": Math.round(calculateHeatIndex(nightTemp, nightDetails.relative_humidity)),
                 "icon_code": nightSymbol,
                 "icon_extd": nightSymbol * 100,
                 "long_daypart_name": moment(date).format('dddd') + " Night",
@@ -228,27 +189,8 @@ function generateForecast(latitude, longitude, units, language, timeseries) {
                 "phrase_12char": nightEntry.data.next_1_hours ? nightEntry.data.next_1_hours.summary.symbol_code : "",
                 "phrase_22char": nightEntry.data.next_1_hours ? nightEntry.data.next_1_hours.summary.symbol_code : "",
                 "phrase_32char": nightEntry.data.next_1_hours ? nightEntry.data.next_1_hours.summary.symbol_code : "",
-                "pop": nightEntry.data.next_1_hours && nightEntry.data.next_1_hours.details ? nightEntry.data.next_1_hours.details.precipitation_amount * 100 : 0,
-                "precip_type": "rain",
-                "qpf": nightEntry.data.next_1_hours && nightEntry.data.next_1_hours.details ? Math.round(nightEntry.data.next_1_hours.details.precipitation_amount * 100) / 100 : 0,
-                "qualifier": "Cool.",
-                "qualifier_code": "Q5053",
-                "rh": nightDetails.relative_humidity,
-                "shortcast": nightEntry.data.next_1_hours ? nightEntry.data.next_1_hours.summary.symbol_code : "",
-                "snow_qpf": 0,
-                "snow_range": "",
                 "temp": nightTemp,
                 "temp_phrase": "Low " + nightTemp + (units === 'm' ? "C" : "F"),
-                "thunder_enum": 0,
-                "thunder_enum_phrase": "No thunder",
-                "uv_desc": "Low",
-                "uv_index": 0,
-                "uv_index_raw": 0,
-                "wc": Math.round(calculateWindChill(nightTemp, nightDetails.wind_speed)),
-                "wdir": nightDetails.wind_from_direction,
-                "wdir_cardinal": getCardinalDirection(nightDetails.wind_from_direction),
-                "wind_phrase": "Winds " + getCardinalDirection(nightDetails.wind_from_direction) + " at " + nightDetails.wind_speed,
-                "wspd": Math.round(nightDetails.wind_speed)
             };
 
             forecasts.push({
@@ -262,8 +204,6 @@ function generateForecast(latitude, longitude, units, language, timeseries) {
                 'max_temp': dayTemp,
                 'min_temp': nightTemp,
                 'night': nightpart,
-                'qpf': dayEntry.data.next_1_hours && dayEntry.data.next_1_hours.details ? dayEntry.data.next_1_hours.details.precipitation_amount * 100 : 0,
-                'snow_qpf': 0,
                 'sunrise': local_sunrise,
                 'sunset': local_sunset,
             });
