@@ -140,6 +140,38 @@ function getWeatherIconFromString(summary, isDay) {
     }
 }
 
+function getWeatherIconMetNo(symbol, isDay) {
+    switch (symbol.toLowerCase()) {
+        case 'clearsky_day':
+            return WeatherIcon.clear_day;
+        case 'clearsky_night':
+            return WeatherIcon.clear_night;
+        case 'partlycloudy_day':
+            return WeatherIcon.partly_cloudy_day;
+        case 'partlycloudy_night':
+            return WeatherIcon.partly_cloudy_night;
+        case 'cloudy':
+            return WeatherIcon.cloudy;
+        case 'lightrain':
+        case 'rain':
+        case 'heavyrain':
+            return WeatherIcon.rain;
+        case 'sleet':
+            return WeatherIcon.sleet;
+        case 'snow':
+            return WeatherIcon.snow;
+        case 'fog':
+            return WeatherIcon.fog;
+        case 'thunderstorm':
+            return WeatherIcon.thunderstorm;
+        case 'tornado':
+            return WeatherIcon.tornado;
+        default:
+            // Fallback: use day or night clear icon if not recognized
+            return isDay ? WeatherIcon.clear_day : WeatherIcon.clear_night;
+    }
+}
+
 //translate wind bearing to cardinal direction
 function getCardinalDirection(angle) {
     if (angle >= 0 && angle < 22.5) {
@@ -185,4 +217,4 @@ function celsiusToFahrenheit(celsius) {
     return (celsius * 9/5) + 32;
 }
 
-module.exports = {calculateHeatIndex, calculateWindChill, getWeatherIcon, getCardinalDirection, getUVDescription, celsiusToFahrenheit};
+module.exports = {calculateHeatIndex, calculateWindChill, getWeatherIcon, getCardinalDirection, getUVDescription, celsiusToFahrenheit, getWeatherIconMetNo};
