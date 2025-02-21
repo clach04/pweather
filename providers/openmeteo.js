@@ -87,7 +87,6 @@ async function getJson(latitude, longitude, units, language) {
         throw error;
     });
 
-    console.log(json)
     return json;
 }
 
