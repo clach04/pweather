@@ -178,13 +178,13 @@ async function generateForecast(latitude, longitude, units, language, timeseries
             }
             let daySymbol = 0, nightSymbol = 0;
             let daySummary = "", nightSummary = "";
-            if(dayEntry.data.next_12_hours && dayEntry.data.next_12_hours.summary) {
-                daySymbol = getWeatherIconMetNo(dayEntry.data.next_12_hours.summary.symbol_code, true);
-                daySummary = getReadableSymbolText(dayEntry.data.next_12_hours.summary.symbol_code);
+            if(dayEntry.data.next_6_hours && dayEntry.data.next_6_hours.summary) {
+                daySymbol = getWeatherIconMetNo(dayEntry.data.next_6_hours.summary.symbol_code, true);
+                daySummary = getReadableSymbolText(dayEntry.data.next_6_hours.summary.symbol_code);
             }
-            if(nightEntry.data.next_12_hours && nightEntry.data.next_12_hours.summary) {
-                nightSymbol = getWeatherIconMetNo(nightEntry.data.next_12_hours.summary.symbol_code, false);
-                nightSummary = getReadableSymbolText(nightEntry.data.next_12_hours.summary.symbol_code);
+            if(nightEntry.data.next_6_hours && nightEntry.data.next_6_hours.summary) {
+                nightSymbol = getWeatherIconMetNo(nightEntry.data.next_6_hours.summary.symbol_code, false);
+                nightSummary = getReadableSymbolText(nightEntry.data.next_6_hours.summary.symbol_code);
             }
 
             // Get sunrise and sunset times from the sunrise-sunset API
