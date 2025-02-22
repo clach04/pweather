@@ -178,11 +178,19 @@ async function generateForecast(latitude, longitude, units, language, timeseries
             }
             let daySymbol = 0, nightSymbol = 0;
             let daySummary = "", nightSummary = "";
-            if(dayEntry.data.next_6_hours && dayEntry.data.next_6_hours.summary) {
+            if(dayEntry.data.next_1_hours && dayEntry.data.next_1_hours.summary) {
+                daySymbol = getWeatherIconMetNo(dayEntry.data.next_1_hours.summary.symbol_code, true);
+                daySummary = getReadableSymbolText(dayEntry.data.next_1_hours.summary.symbol_code);
+            }
+            if(nightEntry.data.next_1_hours && nightEntry.data.next_1_hours.summary) {
+                nightSymbol = getWeatherIconMetNo(nightEntry.data.next_1_hours.summary.symbol_code, false);
+                nightSummary = getReadableSymbolText(nightEntry.data.next_1_hours.summary.symbol_code);
+            }
+            if (daySymbol === 0 && daySummary === "" && dayEntry.data.next_6_hours && dayEntry.data.next_6_hours.summary) {
                 daySymbol = getWeatherIconMetNo(dayEntry.data.next_6_hours.summary.symbol_code, true);
                 daySummary = getReadableSymbolText(dayEntry.data.next_6_hours.summary.symbol_code);
             }
-            if(nightEntry.data.next_6_hours && nightEntry.data.next_6_hours.summary) {
+            if (nightSymbol === 0 && nightSummary === "" && nightEntry.data.next_6_hours && nightEntry.data.next_6_hours.summary) {
                 nightSymbol = getWeatherIconMetNo(nightEntry.data.next_6_hours.summary.symbol_code, false);
                 nightSummary = getReadableSymbolText(nightEntry.data.next_6_hours.summary.symbol_code);
             }
