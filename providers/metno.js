@@ -177,11 +177,14 @@ async function generateForecast(latitude, longitude, units, language, timeseries
                 nightTemp = Math.round(celsiusToFahrenheit(nightTemp));
             }
             let daySymbol = 0, nightSymbol = 0;
+            let daySummary = "", nightSummary = "";
             if(dayEntry.data.next_1_hours && dayEntry.data.next_1_hours.summary) {
                 daySymbol = getWeatherIconMetNo(dayEntry.data.next_1_hours.summary.symbol_code, true);
+                daySummary = getReadableSymbolText(dayEntry.data.next_1_hours.summary.symbol_code);
             }
             if(nightEntry.data.next_1_hours && nightEntry.data.next_1_hours.summary) {
                 nightSymbol = getWeatherIconMetNo(nightEntry.data.next_1_hours.summary.symbol_code, false);
+                nightSummary = getReadableSymbolText(nightEntry.data.next_1_hours.summary.symbol_code);
             }
 
             // Get sunrise and sunset times from the sunrise-sunset API
@@ -209,7 +212,7 @@ async function generateForecast(latitude, longitude, units, language, timeseries
                 "icon_code": daySymbol,
                 "icon_extd": daySymbol * 100,
                 "long_daypart_name": moment(date).format('dddd'),
-                "narrative": `${getReadableSymbolText(dayEntry.data.next_1_hours?.summary?.symbol_code || "")}: High of ${forecastMax}${units === 'm' ? 'C' : 'F'}. Winds ${getCardinalDirection(dayDetails.wind_from_direction)} at ${dayDetails.wind_speed}. Powered by ${weatherProvider}`,
+                "narrative": `${daySummary}: High of ${forecastMax}${units === 'm' ? 'C' : 'F'}. Winds ${getCardinalDirection(dayDetails.wind_from_direction)} at ${dayDetails.wind_speed}. Powered by ${weatherProvider}`,
                 "phrase_12char": dayEntry.data.next_1_hours ? getReadableSymbolText(dayEntry.data.next_1_hours.summary.symbol_code) : "",
                 "phrase_22char": dayEntry.data.next_1_hours ? getReadableSymbolText(dayEntry.data.next_1_hours.summary.symbol_code) : "",
                 "phrase_32char": dayEntry.data.next_1_hours ? getReadableSymbolText(dayEntry.data.next_1_hours.summary.symbol_code) : "",
@@ -227,7 +230,7 @@ async function generateForecast(latitude, longitude, units, language, timeseries
                 "icon_code": nightSymbol,
                 "icon_extd": nightSymbol * 100,
                 "long_daypart_name": moment(date).format('dddd') + " Night",
-                "narrative": `${getReadableSymbolText(nightEntry.data.next_1_hours?.summary?.symbol_code || "")}: Low of ${forecastMin}${units === 'm' ? 'C' : 'F'}. Winds ${getCardinalDirection(nightDetails.wind_from_direction)} at ${nightDetails.wind_speed}. Powered by ${weatherProvider}`,
+                "narrative": `${nightSummary}: Low of ${forecastMin}${units === 'm' ? 'C' : 'F'}. Winds ${getCardinalDirection(nightDetails.wind_from_direction)} at ${nightDetails.wind_speed}. Powered by ${weatherProvider}`,
                 "phrase_12char": nightEntry.data.next_1_hours ? getReadableSymbolText(nightEntry.data.next_1_hours.summary.symbol_code) : "",
                 "phrase_22char": nightEntry.data.next_1_hours ? getReadableSymbolText(nightEntry.data.next_1_hours.summary.symbol_code) : "",
                 "phrase_32char": nightEntry.data.next_1_hours ? getReadableSymbolText(nightEntry.data.next_1_hours.summary.symbol_code) : "",
