@@ -141,33 +141,69 @@ function getWeatherIconFromString(summary, isDay) {
 }
 
 function getWeatherIconMetNo(symbol, isDay) {
-    switch (symbol.toLowerCase()) {
+    symbol = symbol.toLowerCase();
+    switch (symbol) {
+        case 'clearsky':
         case 'clearsky_day':
-            return WeatherIcon.clear_day;
-        case 'clearsky_night':
-            return WeatherIcon.clear_night;
+            return isDay ? WeatherIcon.clear_day : WeatherIcon.clear_night;
+        case 'fair':
+            return isDay ? WeatherIcon.clear_day : WeatherIcon.clear_night;
+        case 'partlycloudy':
         case 'partlycloudy_day':
             return WeatherIcon.partly_cloudy_day;
         case 'partlycloudy_night':
             return WeatherIcon.partly_cloudy_night;
         case 'cloudy':
             return WeatherIcon.cloudy;
+        
+        case 'lightrainshowers':
+        case 'rainshowers':
+        case 'heavyrainshowers':
         case 'lightrain':
         case 'rain':
         case 'heavyrain':
             return WeatherIcon.rain;
+        case 'lightrainshowersandthunder':
+        case 'rainshowersandthunder':
+        case 'heavyrainshowersandthunder':
+        case 'lightrainandthunder':
+        case 'rainandthunder':
+        case 'heavyrainandthunder':
+            return WeatherIcon.thunderstorm;
+        
+        case 'lightsleetshowers':
+        case 'sleetshowers':
+        case 'heavysleetshowers':
+        case 'lightsleet':
         case 'sleet':
+        case 'heavysleet':
             return WeatherIcon.sleet;
+        case 'lightssleetshowersandthunder':
+        case 'sleetshowersandthunder':
+        case 'heavysleetshowersandthunder':
+        case 'lightsleetandthunder':
+        case 'sleetandthunder':
+        case 'heavysleetandthunder':
+            return WeatherIcon.thunderstorm;
+        
+        case 'lightsnowshowers':
+        case 'snowshowers':
+        case 'heavysnowshowers':
+        case 'lightsnow':
         case 'snow':
+        case 'heavysnow':
             return WeatherIcon.snow;
+        case 'lightssnowshowersandthunder':
+        case 'snowshowersandthunder':
+        case 'heavysnowshowersandthunder':
+        case 'lightsnowandthunder':
+        case 'snowandthunder':
+        case 'heavysnowandthunder':
+            return WeatherIcon.thunderstorm;
+        
         case 'fog':
             return WeatherIcon.fog;
-        case 'thunderstorm':
-            return WeatherIcon.thunderstorm;
-        case 'tornado':
-            return WeatherIcon.tornado;
         default:
-            // Fallback: use day or night clear icon if not recognized
             return isDay ? WeatherIcon.clear_day : WeatherIcon.clear_night;
     }
 }

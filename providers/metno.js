@@ -309,32 +309,107 @@ function unitsToWeatherCase(units) {
 function getReadableSymbolText(symbolCode) {
     if (!symbolCode) return "Unknown weather condition";
     switch (symbolCode.toLowerCase()) {
+        // Clear sky / Fair
+        case 'clearsky':
         case 'clearsky_day':
-            return "Clear sky";
         case 'clearsky_night':
             return "Clear sky";
+        case 'fair':
+            return "Fair";
+        // Partly cloudy / Cloudy
+        case 'partlycloudy':
         case 'partlycloudy_day':
-            return "Partly cloudy";
         case 'partlycloudy_night':
             return "Partly cloudy";
         case 'cloudy':
             return "Cloudy";
+        // Rain showers (without thunder)
+        case 'lightrainshowers':
+            return "Light rain showers";
+        case 'rainshowers':
+            return "Rain showers";
+        case 'heavyrainshowers':
+            return "Heavy rain showers";
+        // Rain showers with thunder
+        case 'lightrainshowersandthunder':
+            return "Light rain showers and thunder";
+        case 'rainshowersandthunder':
+            return "Rain showers and thunder";
+        case 'heavyrainshowersandthunder':
+            return "Heavy rain showers and thunder";
+        // Rain (steady)
         case 'lightrain':
             return "Light rain";
         case 'rain':
             return "Rain";
         case 'heavyrain':
             return "Heavy rain";
+        // Rain with thunder
+        case 'lightrainandthunder':
+            return "Light rain and thunder";
+        case 'rainandthunder':
+            return "Rain and thunder";
+        case 'heavyrainandthunder':
+            return "Heavy rain and thunder";
+        // Sleet showers (without thunder)
+        case 'lightsleetshowers':
+            return "Light sleet showers";
+        case 'sleetshowers':
+            return "Sleet showers";
+        case 'heavysleetshowers':
+            return "Heavy sleet showers";
+        // Sleet showers with thunder
+        case 'lightssleetshowersandthunder':
+            return "Light sleet showers and thunder";
+        case 'sleetshowersandthunder':
+            return "Sleet showers and thunder";
+        case 'heavysleetshowersandthunder':
+            return "Heavy sleet showers and thunder";
+        // Sleet (steady)
+        case 'lightsleet':
+            return "Light sleet";
         case 'sleet':
             return "Sleet";
+        case 'heavysleet':
+            return "Heavy sleet";
+        // Sleet with thunder
+        case 'lightsleetandthunder':
+            return "Light sleet and thunder";
+        case 'sleetandthunder':
+            return "Sleet and thunder";
+        case 'heavysleetandthunder':
+            return "Heavy sleet and thunder";
+        // Snow showers (without thunder)
+        case 'lightsnowshowers':
+            return "Light snow showers";
+        case 'snowshowers':
+            return "Snow showers";
+        case 'heavysnowshowers':
+            return "Heavy snow showers";
+        // Snow showers with thunder
+        case 'lightssnowshowersandthunder':
+            return "Light snow showers and thunder";
+        case 'snowshowersandthunder':
+            return "Snow showers and thunder";
+        case 'heavysnowshowersandthunder':
+            return "Heavy snow showers and thunder";
+        // Snow (steady)
+        case 'lightsnow':
+            return "Light snow";
         case 'snow':
             return "Snow";
+        case 'heavysnow':
+            return "Heavy snow";
+        // Snow with thunder
+        case 'lightsnowandthunder':
+            return "Light snow and thunder";
+        case 'snowandthunder':
+            return "Snow and thunder";
+        case 'heavysnowandthunder':
+            return "Heavy snow and thunder";
+        // Fog
         case 'fog':
             return "Fog";
-        case 'thunderstorm':
-            return "Thunderstorm";
-        case 'tornado':
-            return "Tornado";
         default:
             return "Unknown weather condition";
     }
