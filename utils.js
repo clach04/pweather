@@ -145,57 +145,114 @@ function getWeatherIconMetNo(symbol, isDay) {
     switch (symbol) {
         case 'clearsky':
         case 'clearsky_day':
+        case 'clearsky_night':
+        case 'clearsky_polartwilight':
             return isDay ? WeatherIcon.clear_day : WeatherIcon.clear_night;
         case 'fair':
+        case 'fair_day':
+        case 'fair_night':
+        case 'fair_polartwilight':
             return isDay ? WeatherIcon.clear_day : WeatherIcon.clear_night;
         case 'partlycloudy':
         case 'partlycloudy_day':
             return WeatherIcon.partly_cloudy_day;
         case 'partlycloudy_night':
+        case 'partlycloudy_polartwilight':
             return WeatherIcon.partly_cloudy_night;
         case 'cloudy':
             return WeatherIcon.cloudy;
         
         case 'lightrainshowers':
+        case 'lightrainshowers_day':
+        case 'lightrainshowers_night':
+        case 'lightrainshowers_polartwilight':
         case 'rainshowers':
+        case 'rainshowers_day':
+        case 'rainshowers_night':
+        case 'rainshowers_polartwilight':
         case 'heavyrainshowers':
         case 'lightrain':
         case 'rain':
         case 'heavyrain':
             return WeatherIcon.rain;
         case 'lightrainshowersandthunder':
+        case 'lightrainshowersandthunder_day':
+        case 'lightrainshowersandthunder_night':
+        case 'lightrainshowersandthunder_polartwilight':
         case 'rainshowersandthunder':
+        case 'rainshowersandthunder_day':
+        case 'rainshowersandthunder_night':
+        case 'rainshowersandthunder_polartwilight':
         case 'heavyrainshowersandthunder':
+        case 'heavyrainshowersandthunder_day':
+        case 'heavyrainshowersandthunder_night':
+        case 'heavyrainshowersandthunder_polartwilight':
         case 'lightrainandthunder':
         case 'rainandthunder':
         case 'heavyrainandthunder':
             return WeatherIcon.thunderstorm;
         
         case 'lightsleetshowers':
+        case 'lightsleetshowers_day':
+        case 'lightsleetshowers_night':
+        case 'lightsleetshowers_polartwilight':
         case 'sleetshowers':
+        case 'sleetshowers_day':
+        case 'sleetshowers_night':
+        case 'sleetshowers_polartwilight':
         case 'heavysleetshowers':
+        case 'heavysleetshowers_day':
+        case 'heavysleetshowers_night':
+        case 'heavysleetshowers_polartwilight':
         case 'lightsleet':
         case 'sleet':
         case 'heavysleet':
             return WeatherIcon.sleet;
         case 'lightssleetshowersandthunder':
+        case 'lightssleetshowersandthunder_day':
+        case 'lightssleetshowersandthunder_night':
+        case 'lightssleetshowersandthunder_polartwilight':
         case 'sleetshowersandthunder':
+        case 'sleetshowersandthunder_day':
+        case 'sleetshowersandthunder_night':
+        case 'sleetshowersandthunder_polartwilight':
         case 'heavysleetshowersandthunder':
+        case 'heavysleetshowersandthunder_day':
+        case 'heavysleetshowersandthunder_night':
+        case 'heavysleetshowersandthunder_polartwilight':
         case 'lightsleetandthunder':
         case 'sleetandthunder':
         case 'heavysleetandthunder':
             return WeatherIcon.thunderstorm;
         
         case 'lightsnowshowers':
+        case 'lightsnowshowers_day':
+        case 'lightsnowshowers_night':
+        case 'lightsnowshowers_polartwilight':
         case 'snowshowers':
+        case 'snowshowers_day':
+        case 'snowshowers_night':
+        case 'snowshowers_polartwilight':
         case 'heavysnowshowers':
+        case 'heavysnowshowers_day':
+        case 'heavysnowshowers_night':
+        case 'heavysnowshowers_polartwilight':
         case 'lightsnow':
         case 'snow':
         case 'heavysnow':
             return WeatherIcon.snow;
         case 'lightssnowshowersandthunder':
+        case 'lightssnowshowersandthunder_day':
+        case 'lightssnowshowersandthunder_night':
+        case 'lightssnowshowersandthunder_polartwilight':
         case 'snowshowersandthunder':
+        case 'snowshowersandthunder_day':
+        case 'snowshowersandthunder_night':
+        case 'snowshowersandthunder_polartwilight':
         case 'heavysnowshowersandthunder':
+        case 'heavysnowshowersandthunder_day':
+        case 'heavysnowshowersandthunder_night':
+        case 'heavysnowshowersandthunder_polartwilight':
         case 'lightsnowandthunder':
         case 'snowandthunder':
         case 'heavysnowandthunder':

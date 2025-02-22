@@ -310,35 +310,55 @@ function unitsToWeatherCase(units) {
 }
 
 function getReadableSymbolText(symbolCode) {
-    if (!symbolCode) return "Unknown weather condition";
+    if (!symbolCode) return;
     switch (symbolCode.toLowerCase()) {
         // Clear sky / Fair
         case 'clearsky':
         case 'clearsky_day':
         case 'clearsky_night':
+        case 'clearsky_polartwilight':
             return "Clear sky";
         case 'fair':
+        case 'fair_day':
+        case 'fair_night':
+        case 'fair_polartwilight':
             return "Fair";
         // Partly cloudy / Cloudy
         case 'partlycloudy':
         case 'partlycloudy_day':
         case 'partlycloudy_night':
+        case 'partlycloudy_polartwilight':
             return "Partly cloudy";
         case 'cloudy':
             return "Cloudy";
         // Rain showers (without thunder)
         case 'lightrainshowers':
+        case 'lightrainshowers_day':
+        case 'lightrainshowers_night':
+        case 'lightrainshowers_polartwilight':
             return "Light rain showers";
         case 'rainshowers':
+        case 'rainshowers_day':
+        case 'rainshowers_night':
+        case 'rainshowers_polartwilight':
             return "Rain showers";
         case 'heavyrainshowers':
             return "Heavy rain showers";
         // Rain showers with thunder
         case 'lightrainshowersandthunder':
+        case 'lightrainshowersandthunder_day':
+        case 'lightrainshowersandthunder_night':
+        case 'lightrainshowersandthunder_polartwilight':
             return "Light rain showers and thunder";
         case 'rainshowersandthunder':
+        case 'rainshowersandthunder_day':
+        case 'rainshowersandthunder_night':
+        case 'rainshowersandthunder_polartwilight':
             return "Rain showers and thunder";
         case 'heavyrainshowersandthunder':
+        case 'heavyrainshowersandthunder_day':
+        case 'heavyrainshowersandthunder_night':
+        case 'heavyrainshowersandthunder_polartwilight':
             return "Heavy rain showers and thunder";
         // Rain (steady)
         case 'lightrain':
@@ -356,17 +376,35 @@ function getReadableSymbolText(symbolCode) {
             return "Heavy rain and thunder";
         // Sleet showers (without thunder)
         case 'lightsleetshowers':
+        case 'lightsleetshowers_day':
+        case 'lightsleetshowers_night':
+        case 'lightsleetshowers_polartwilight':
             return "Light sleet showers";
         case 'sleetshowers':
+        case 'sleetshowers_day':
+        case 'sleetshowers_night':
+        case 'sleetshowers_polartwilight':
             return "Sleet showers";
         case 'heavysleetshowers':
+        case 'heavysleetshowers_day':
+        case 'heavysleetshowers_night':
+        case 'heavysleetshowers_polartwilight':
             return "Heavy sleet showers";
         // Sleet showers with thunder
         case 'lightssleetshowersandthunder':
+        case 'lightssleetshowersandthunder_day':
+        case 'lightssleetshowersandthunder_night':
+        case 'lightssleetshowersandthunder_polartwilight':
             return "Light sleet showers and thunder";
         case 'sleetshowersandthunder':
+        case 'sleetshowersandthunder_day':
+        case 'sleetshowersandthunder_night':
+        case 'sleetshowersandthunder_polartwilight':
             return "Sleet showers and thunder";
         case 'heavysleetshowersandthunder':
+        case 'heavysleetshowersandthunder_day':
+        case 'heavysleetshowersandthunder_night':
+        case 'heavysleetshowersandthunder_polartwilight':
             return "Heavy sleet showers and thunder";
         // Sleet (steady)
         case 'lightsleet':
@@ -384,17 +422,35 @@ function getReadableSymbolText(symbolCode) {
             return "Heavy sleet and thunder";
         // Snow showers (without thunder)
         case 'lightsnowshowers':
+        case 'lightsnowshowers_day':
+        case 'lightsnowshowers_night':
+        case 'lightsnowshowers_polartwilight':
             return "Light snow showers";
         case 'snowshowers':
+        case 'snowshowers_day':
+        case 'snowshowers_night':
+        case 'snowshowers_polartwilight':
             return "Snow showers";
         case 'heavysnowshowers':
+        case 'heavysnowshowers_day':
+        case 'heavysnowshowers_night':
+        case 'heavysnowshowers_polartwilight':
             return "Heavy snow showers";
         // Snow showers with thunder
         case 'lightssnowshowersandthunder':
+        case 'lightssnowshowersandthunder_day':
+        case 'lightssnowshowersandthunder_night':
+        case 'lightssnowshowersandthunder_polartwilight':
             return "Light snow showers and thunder";
         case 'snowshowersandthunder':
+        case 'snowshowersandthunder_day':
+        case 'snowshowersandthunder_night':
+        case 'snowshowersandthunder_polartwilight':
             return "Snow showers and thunder";
         case 'heavysnowshowersandthunder':
+        case 'heavysnowshowersandthunder_day':
+        case 'heavysnowshowersandthunder_night':
+        case 'heavysnowshowersandthunder_polartwilight':
             return "Heavy snow showers and thunder";
         // Snow (steady)
         case 'lightsnow':
