@@ -2,15 +2,24 @@
 
 pWeather is a Pebble weather proxy written in JavaScript.
 
-To use pWeather, you need to provide a valid weather API key from PirateWeather. Follow these steps to set it up:
+pWeather currently supports 3 weather apis: Met.no, Open-Meteo and PirateWeather
 
-1. Create a new file in the root directory of your project called `.env`.
-2. Open the `.env` file and add the following line:
-    ```
-    WEATHER_API_KEY=YOUR_API_KEY
-    ```
-    Replace `YOUR_API_KEY` with your actual weather API key.
-3. Save the `.env` file.
+## Docker Deployment
+
+You can easily deploy pWeather using Docker Compose:
+
+```yaml
+services:
+  pweather:
+    image: registry.gitlab.com/jplexer/pweather:latest
+    ports:
+      - "9036:9036"
+    environment:
+      - PORT=9036
+      - SOURCE=metno #default, can be also set to "openmeteo" or "PirateWeather"
+      - WEATHER_API_KEY=abc #only needed for PirateWeather
+    restart: unless-stopped
+```
 
 ## Use with RWS
 
