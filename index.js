@@ -25,7 +25,7 @@ app.get('/api/v1/geocode/:latitude/:longitude', async (req, res) => {
         console.log(`Received Request to /api/v1/geocode/${latitude}/${longitude}`)
     }
 
-    if (source == "PirateWeather") {
+    if (source.toLowerCase() == "pirateweather") {
         try {
             var json = await pirateWeather.getJSON(latitude, longitude, units, language)
             res.json(json);
@@ -33,7 +33,7 @@ app.get('/api/v1/geocode/:latitude/:longitude', async (req, res) => {
             res.send('Error');
         }
         
-    } else if (source == "metno") {
+    } else if (source.toLowerCase() == "metno") {
         try {
             var json = await metno.getJSON(latitude, longitude, units, language)
             res.json(json);
@@ -41,7 +41,7 @@ app.get('/api/v1/geocode/:latitude/:longitude', async (req, res) => {
             res.send('Error');
         }
         
-    } else if (source == "openmeteo") {
+    } else if (source.toLowerCase() == "openmeteo") {
         try {
             var json = await openmeteo.getJSON(latitude, longitude, units, language)
             res.json(json);
