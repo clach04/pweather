@@ -1,0 +1,17 @@
+stages:
+  - build
+
+podman-build:
+  stage: build
+
+  image:
+    name: quay.io/podman/stable
+
+  script:
+    # GitLab has a built-in Docker image registry, whose
+    # parameters are set automatically. You can use some
+    # other Docker registry though by changing the login and
+    # image name.
+    - podman login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+    - podman build -t "$CI_REGISTRY_IMAGE" .
+    - podman push "$CI_REGISTRY_IMAGE"
